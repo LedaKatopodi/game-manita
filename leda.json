@@ -1,0 +1,50 @@
+{
+    "player_information": {
+        "Name": "Leda",
+        "Level": 2,
+        "XP": 205,
+        "Gold": 72
+    },
+    "inventory": {
+        "Basil": 1,
+        "Garlic": 1,
+        "Mint": 1,
+        "Chives": 1,
+        "Thyme": 1,
+        "Dill": 1,
+        "Oregano": 1
+    },
+    "market_data": {
+        "AMaNITA": {
+            "rate": 1.41,
+            "last_update": 1775515457.5858788,
+            "current_stock": [
+                "Button Mushroom",
+                "Shiitake Mushroom",
+                "Black Trumpet",
+                "Lion's Mane",
+                "Amanita muscaria",
+                "Portobello Mushroom",
+                "Porcini",
+                "Chestnut Mushroom",
+                "Chanterelle"
+            ],
+            "last_stock_refresh": 1775515457.5858788
+        },
+        "SeqTagger": {
+            "rate": 1.21,
+            "last_update": 1775551883.0162258,
+            "current_stock": [
+                "Ginger",
+                "Oregano",
+                "Thyme",
+                "Chives",
+                "Mint",
+                "Garlic",
+                "Dill",
+                "Basil"
+            ],
+            "last_stock_refresh": 1775551883.0162258
+        }
+    }
+}

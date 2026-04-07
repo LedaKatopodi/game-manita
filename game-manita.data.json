@@ -1,0 +1,77 @@
+{
+    "rarity_time_xp": [
+        {"type": "common", "time": 2, "xp": 10},
+        {"type": "rare", "time": 5, "xp": 25},
+        {"type": "epic", "time": 10, "xp": 50},
+        {"type": "legendary", "time": 20, "xp": 100}
+    ],
+
+    "foraging_categories": [
+        {"type": "mushrooms", "chance": [1, 40]},
+        {"type": "herbs", "chance": [41, 100]}
+    ],
+
+    "foraging_table": {
+        "mushrooms": [
+            {"name": "Button Mushroom", "rarity": "common", "chance": [1, 10], "description": "", "price": 10},
+            {"name": "Portobello Mushroom", "rarity": "common", "chance": [11, 20], "description": "", "price": 12},
+            {"name": "Chestnut Mushroom", "rarity": "common", "chance": [21, 30], "description": "", "price": 12},
+            {"name": "Shiitake Mushroom", "rarity": "common", "chance": [31, 40], "description": "", "price": 15},
+            {"name": "Enoki Mushroom", "rarity": "common", "chance": [41, 50], "description": "", "price": 10},
+            {"name": "Maitake Mushroom", "rarity": "common", "chance": [51, 60], "description": "", "price": 15},
+            {"name": "Beech Mushroom", "rarity": "common", "chance": [51, 60], "description": "", "price": 10},
+            {"name": "Oyster Mushroom", "rarity": "rare", "chance": [71, 75], "description": "", "price": 25},
+            {"name": "Chanterelle", "rarity": "rare", "chance": [76, 80], "description": "", "price": 15},
+            {"name": "Porcini", "rarity": "rare", "chance": [81, 85], "description": "", "price": 15},
+            {"name": "Morel", "rarity": "rare", "chance": [86, 90], "description": "", "price": 20},
+            {"name": "King Oyster Mushroom", "rarity": "epic", "chance": [91, 93], "description": "", "price": 35},
+            {"name": "Lion's Mane", "rarity": "epic", "chance": [94, 96], "description": "", "price": 40},
+            {"name": "Black Trumpet", "rarity": "epic", "chance": [97, 99], "description": "", "price": 50},
+            {"name": "Amanita muscaria", "rarity": "legendary", "chance": [100], "description": "", "price": 200}
+        ],
+        "herbs": [
+            {"name": "Oregano", "rarity": "common", "chance": [1, 20], "price": 1},
+            {"name": "Thyme", "rarity": "common", "chance": [21, 40], "price": 2},
+            {"name": "Mint", "rarity": "common", "chance": [41, 60], "price": 2},
+            {"name": "Dill", "rarity": "rare", "chance": [61, 70], "price": 3},
+            {"name": "Chives", "rarity": "rare", "chance": [71, 80], "price": 4},
+            {"name": "Basil", "rarity": "rare", "chance": [81, 90], "price": 4},
+            {"name": "Garlic", "rarity": "epic", "chance": [91, 95], "price": 5},
+            {"name": "Ginger", "rarity": "epic", "chance": [96, 100], "price": 5}
+        ],
+        "recipes": [
+            {"name": "Mushroom Soup", "rarity": "common", "chance": [1, 20], "price": 1},
+            {"name": "Creamy Mushroom Soup", "rarity": "common", "chance": [21, 40], "price": 2},
+            {"name": "Mushroom Ramen", "rarity": "common", "chance": [41, 60], "price": 2},
+            {"name": "Mushroom Pasta", "rarity": "rare", "chance": [61, 70], "price": 3},
+            {"name": "Chives", "rarity": "rare", "chance": [71, 80], "price": 4},
+            {"name": "Basil", "rarity": "rare", "chance": [81, 90], "price": 4},
+            {"name": "Garlic", "rarity": "epic", "chance": [91, 95], "price": 5},
+            {"name": "Ginger", "rarity": "epic", "chance": [96, 100], "price": 5}
+        ]
+    },
+
+    "merchants": [
+    {
+        "name": "AMaNITA",
+        "active_hours": [11, 12, 13, 16, 17, 18, 19, 23, 0, 1, 2, 3, 4],
+        "specialty": "mushrooms",
+        "mark_up": [0.9, 1.8]
+    },
+
+    {
+        "name": "SeqTagger",
+        "active_hours": [7, 8, 9, 10, 11, 12, 16, 17, 18, 20],
+        "specialty": "herbs",
+        "mark_up": [0.7, 1.3]
+    },
+
+    {
+        "name": "Master of Pores",
+        "active_hours": [10, 11, 15, 16],
+        "specialty": "recipes",
+        "mark_up": [1.0, 2.4]
+    }
+
+]
+}
