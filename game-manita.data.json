@@ -40,37 +40,66 @@
             {"name": "Ginger", "rarity": "epic", "chance": [96, 100], "price": 5}
         ],
         "recipes": [
-            {"name": "Mushroom Soup", "rarity": "common", "chance": [1, 20], "price": 1},
-            {"name": "Creamy Mushroom Soup", "rarity": "common", "chance": [21, 40], "price": 2},
-            {"name": "Mushroom Ramen", "rarity": "common", "chance": [41, 60], "price": 2},
-            {"name": "Mushroom Pasta", "rarity": "rare", "chance": [61, 70], "price": 3},
-            {"name": "Chives", "rarity": "rare", "chance": [71, 80], "price": 4},
-            {"name": "Basil", "rarity": "rare", "chance": [81, 90], "price": 4},
-            {"name": "Garlic", "rarity": "epic", "chance": [91, 95], "price": 5},
-            {"name": "Ginger", "rarity": "epic", "chance": [96, 100], "price": 5}
+            {"name": "Mushroom Soup", "rarity": "common", "price": 8, "ingredients" : ["Button Mushroom", "Shiitake Mushroom", "Beech Mushroom", "Cream", "Thyme" ] },
+            {"name": "Mushroom Ramen", "rarity": "rare", "price": 12, "ingredients" : ["Shiitake Mushroom", "Maitake Mushroom", "Enoki Mushroom", "Ramen", "Ginger", "Chives" ] },
+            {"name": "Mushroom Pasta", "rarity": "common", "price": 6, "ingredients" : ["Porcini", "Olive Oil", "Pasta", "Garlic", "Cheese"]},
+            {"name": "Mushroom Souvlaki", "rarity": "common", "price": 5, "ingredients" : ["Oyster Mushroom", "Button Mushroom", "Oregano" ]},
+            {"name": "Mushroom Tart", "rarity": "rare", "price": 10, "ingredients" : ["Shiitake Mushroom", "Chanterelle", "Morel", "Thyme", "Dough", "Cheese"]},
+            {"name": "Mushroom Ice Cream", "rarity": "epic", "price": 15, "ingredients" : ["Black Trumpet", "Cream", "Milk", "Vanilla Extract"]},
+            {"name": "Mushroom and Garlic Skillet", "rarity": "common", "price": 5, "ingredients" : ["Button Mushroom", "Garlic", "Thyme", "Oregano", "Butter"]},
+            {"name": "Stuffed Mushrooms", "rarity": "common", "price": 8, "ingredients" : ["Button Mushroom", "Dill", "Cheese"]},
+            {"name": "Mushroom Quesadillas", "rarity": "common", "price": 7, "ingredients" : ["Beech Mushroom", "Chanterelle", "Cheese", "Tortilla"]},
+            {"name": "Mushroom Risotto", "rarity": "common", "price": 6, "ingredients" : ["Porcini", "Portobello Mushroom", "Garlic", "Rice", "Butter"]},
+            {"name": "Mushroom Burger", "rarity": "rare", "price": 11, "ingredients" : ["King Oyster Mushroom", "Oyster Mushroom", "Dough", "Cheese", "Tomato"]},
+            {"name": "Mushroom Dumplings", "rarity": "rare", "price": 9, "ingredients" : ["Lion's Mane", "Dough", "Ginger", "Chives"]},
+            {"name": "Mushroom Pizza", "rarity": "rare", "price": 9, "ingredients" : ["Portobello Mushroom", "Cheese", "Tomato", "Dough", "Basil"]},
+            {"name": "Mint Julep", "rarity": "common", "price": 5, "ingredients" : ["Ice", "Mint", "Bourbon"]}
+        ],
+        "general": [
+            {"name": "Cream", "price": 6},
+            {"name": "Ramen", "price": 4},
+            {"name": "Olive Oil", "price": 5},
+            {"name": "Pasta", "price": 3},
+            {"name": "Cheese", "price": 4},
+            {"name": "Dough", "price": 2},
+            {"name": "Milk", "price": 2},
+            {"name": "Vanilla Extract", "price": 6},
+            {"name": "Butter", "price": 5},
+            {"name": "Tortilla", "price": 2},
+            {"name": "Rice", "price": 3},
+            {"name": "Tomato", "price": 2},
+            {"name": "Ice", "price": 1},
+            {"name": "Bourbon", "price": 8}
         ]
     },
 
     "merchants": [
     {
         "name": "AMaNITA",
-        "active_hours": [11, 12, 13, 16, 17, 18, 19, 23, 0, 1, 2, 3, 4],
+        "active_hours": [11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 0, 1, 2],
         "specialty": "mushrooms",
         "mark_up": [0.9, 1.8]
     },
 
     {
         "name": "SeqTagger",
-        "active_hours": [7, 8, 9, 10, 11, 12, 16, 17, 18, 20],
+        "active_hours": [6, 7, 8, 9, 10, 11, 12, 14, 15, 16, 17],
         "specialty": "herbs",
         "mark_up": [0.7, 1.3]
     },
 
     {
         "name": "Master of Pores",
-        "active_hours": [10, 11, 15, 16],
+        "active_hours": [9, 10, 11, 12, 13, 14, 15, 16],
         "specialty": "recipes",
         "mark_up": [1.0, 2.4]
+    },
+
+    {
+        "name": "NanoConsensus",
+        "active_hours": [8, 9, 10, 11, 16, 17, 18, 19, 20, 21, 22],
+        "specialty": "general",
+        "mark_up": [1.0, 1.6]
     }
 
 ]

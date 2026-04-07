@@ -1,50 +1,93 @@
 {
     "player_information": {
         "Name": "Leda",
-        "Level": 2,
-        "XP": 205,
-        "Gold": 72
+        "Level": 3,
+        "XP": 123,
+        "Gold": 25
     },
     "inventory": {
-        "Basil": 1,
-        "Garlic": 1,
-        "Mint": 1,
-        "Chives": 1,
-        "Thyme": 1,
-        "Dill": 1,
-        "Oregano": 1
+        "Ginger": 1,
+        "Porcini": 1,
+        "King Oyster Mushroom": 1,
+        "Ice": 1,
+        "Bourbon": 1,
+        "Button Mushroom": 1,
+        "Shiitake Mushroom" : 1,
+        "Beech Mushroom": 1,
+        "Cream": 1,
+        "Thyme" : 1
     },
     "market_data": {
         "AMaNITA": {
-            "rate": 1.41,
-            "last_update": 1775515457.5858788,
+            "rate": 1.24,
+            "last_update": 1775562262.192462,
             "current_stock": [
-                "Button Mushroom",
-                "Shiitake Mushroom",
                 "Black Trumpet",
-                "Lion's Mane",
-                "Amanita muscaria",
-                "Portobello Mushroom",
+                "Enoki Mushroom",
                 "Porcini",
-                "Chestnut Mushroom",
-                "Chanterelle"
+                "Button Mushroom",
+                "Amanita muscaria",
+                "Chestnut Mushroom"
             ],
-            "last_stock_refresh": 1775515457.5858788
+            "last_stock_refresh": 1775562262.192462
         },
         "SeqTagger": {
             "rate": 1.21,
             "last_update": 1775551883.0162258,
             "current_stock": [
-                "Ginger",
-                "Oregano",
+                "Garlic",
                 "Thyme",
                 "Chives",
-                "Mint",
-                "Garlic",
+                "Oregano",
+                "Basil",
                 "Dill",
-                "Basil"
+                "Mint"
             ],
-            "last_stock_refresh": 1775551883.0162258
+            "last_stock_refresh": 1775562390.8121119
+        },
+        "Master of Pores": {
+            "rate": 2.33,
+            "last_update": 1775557108.5267305,
+            "current_stock": [
+                "Mushroom Quesadillas",
+                "Mushroom Ramen",
+                "Mushroom Ice Cream",
+                "Mushroom Tart",
+                "Mushroom Risotto",
+                "Mushroom Soup",
+                "Mushroom Burger",
+                "Mushroom Pasta",
+                "Stuffed Mushrooms",
+                "Mushroom Pizza",
+                "Mushroom Dumplings",
+                "Mushroom Souvlaki",
+                "Mint Julep"
+            ],
+            "last_stock_refresh": 1775557108.5267305
+        },
+        "NanoConsensus": {
+            "rate": 1.43,
+            "last_update": 1775562359.7810886,
+            "current_stock": [
+                "Cream",
+                "Ice",
+                "Olive Oil",
+                "Ramen",
+                "Milk",
+                "Vanilla Extract",
+                "Cheese",
+                "Tortilla",
+                "Pasta",
+                "Tomato",
+                "Bourbon",
+                "Rice"
+            ],
+            "last_stock_refresh": 1775562359.7810886
         }
-    }
+    },
+    "recipe_book": [
+        "Mint Julep",
+        "Mushroom Ramen",
+        "Mushroom Soup"
+    ]
 }

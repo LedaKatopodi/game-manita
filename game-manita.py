@@ -11,9 +11,10 @@ import json
 import random
 import time
 import datetime
+import requests
 
 ### ==== global variables === ###
-foraging_data = None
+gamemanita_data = None
 
 
 def new_game(player_name):
@@ -22,6 +23,7 @@ def new_game(player_name):
     game_dictionary = {
         "player_information": {"Name": player_name, "Level": 1, "XP": 0, "Gold": 0},
         "inventory": {},
+        "recipe_book": [],
     }
 
     return game_dictionary
@@ -36,9 +38,9 @@ def menu_options():
     print("2. Inventory")
     print("3. Foraging")
     print("4. Market")
+    print("5. Cooking")
     print("9. Save and continue")
     # print("3. Garden")
-    # print("4. Kitchen")
     print("\n")
 
 
@@ -66,6 +68,8 @@ def select_menu_option(do_next, player_name, save_file, game_dictionary):
         go_foraging(player_name, save_file, game_dictionary)
     elif do_next == 4:
         market(player_name, save_file, game_dictionary)
+    elif do_next == 5:
+        cooking(player_name, save_file, game_dictionary)
     elif do_next == 9:
         print("Saving game data...")
         time.sleep(1)
@@ -129,40 +133,88 @@ def show_inventory(player_name, save_file, game_dictionary):
     print("=" * 100)
     for key, value in inventory.items():
         print(f"{key.capitalize():<30}: {value}")
-    print("=" * 100 + "\n")
+    print("=" * 100)
+    if game_dictionary["recipe_book"]:
+        print("Recipe Book")
+        print("=" * 100 + "\n")
+    else:
+        print("\n")
     time.sleep(1)
 
     print("That was your inventory")
     print("What's next?\n")
-    back_to_main_menu(player_name, save_file, game_dictionary)
+
+    recipe_book = game_dictionary.get("recipe_book", [])
+    if recipe_book:
+        print("0. Go back to main menu")
+        print("1. Show recipe book\n")
+        choice = int(input("> "))
+
+        if choice == 0:
+            back_to_main_menu(player_name, save_file, game_dictionary)
+        elif choice == 1:
+            show_recipe_book(player_name, save_file, game_dictionary)
+        else:
+            print("Unknown option >.<")
+            back_to_main_menu(player_name, save_file, game_dictionary)
+    else:
+        back_to_main_menu(player_name, save_file, game_dictionary)
 
 
-def load_foraging_data():
-    """Loads the JSON only if foraging_data is still None."""
+def show_recipe_book(player_name, save_file, game_dictionary):
+    """Shows recipe book"""
 
-    global foraging_data
+    recipe_book = game_dictionary.get("recipe_book", [])
+
+    print("\n" + "=" * 100)
+    print(player_name + "'s Recipe Book (Known Recipes)")
+    print("=" * 100)
+    for i, recipe_name in enumerate(game_dictionary["recipe_book"], 1):
+        print(f"{i:<4} {recipe_name}")
+    print("=" * 100 + "\n")
+    time.sleep(1)
+
+    flip_recipe_book = True
+    while flip_recipe_book:
+        print("Do you want to look up a specific recipe [yes/no]\n")
+        choice = input("> ").lower()
+        if choice == "yes" or choice == "y":
+            print("Type the recipe you would like to access")
+            choice_recipe = input("> ").capitalize().strip()
+            print_recipe(choice_recipe)
+        elif choice == "no" or choice == "n":
+            flip_recipe_book = False
+            back_to_main_menu(player_name, save_file, game_dictionary)
+        else:
+            print("Invalid option >.<")
+
+
+def load_gamemanita_data():
+    """Loads the JSON only if gamemanita_data is still None."""
+
+    global gamemanita_data
 
     # This is the "If needed, once" logic
-    if foraging_data is None:
+    if gamemanita_data is None:
         filename = "game-manita.data.json"
 
         if os.path.exists(filename):
             with open(filename, "r") as f:
-                foraging_data = json.load(f)
+                gamemanita_data = json.load(f)
 
-    return foraging_data
+    return gamemanita_data
 
 
 def go_foraging(player_name, save_file, game_dictionary):
     """Action: go foraging"""
 
-    foraging_data = load_foraging_data()
+    gamemanita_data = load_gamemanita_data()
 
     # --- Step 1: Roll for Category --- #
     category_roll = random.randint(1, 100)
     selected_category = None
 
-    for cat in foraging_data["foraging_categories"]:
+    for cat in gamemanita_data["foraging_categories"]:
         if cat["chance"][0] <= category_roll <= cat["chance"][1]:
             selected_category = cat["type"]
             break
@@ -172,8 +224,8 @@ def go_foraging(player_name, save_file, game_dictionary):
 
     # --- Step 2: Roll for Item within that Category --- #
     item_roll = random.randint(1, 100)
-    items_list = foraging_data["foraging_table"][selected_category]
-    rarity_table = foraging_data.get("rarity_time_xp", [])
+    items_list = gamemanita_data["foraging_table"][selected_category]
+    rarity_table = gamemanita_data.get("rarity_time_xp", [])
 
     for foraged_item in items_list:
         if foraged_item["chance"][0] <= item_roll <= foraged_item["chance"][1]:
@@ -192,7 +244,9 @@ def go_foraging(player_name, save_file, game_dictionary):
 
     ## announce foraging result
     sel_cat = selected_category[:-1].capitalize()
-    print(f"\n\nSuccess! You found a {sel_cat}: {foraged_item_name}! (+{foraged_item_xp} XP)\n")
+    print(
+        f"\n\nSuccess! You found a {sel_cat}: {foraged_item_name}! (+{foraged_item_xp} XP)\n"
+    )
     ## update XP
     game_dictionary["player_information"]["XP"] += foraged_item_xp
     check_level_up(game_dictionary)
@@ -241,7 +295,7 @@ def check_level_up(game_dictionary):
 
         current_lv = game_dictionary["player_information"]["Level"]
         xp_next_lv = int(base_xp * (current_lv**exponent))
-        print(f"\n✨ LEVEL UP! You are now Level {current_lv}! ✨")
+        print(f"\nLEVEL UP! You are now Level {current_lv}!")
         time.sleep(1)
         print(f"Next level requires: {xp_next_lv} XP")
         time.sleep(1)
@@ -268,11 +322,11 @@ def market(player_name, save_file, game_dictionary):
 def market_sell(player_name, save_file, game_dictionary):
     """Selling items at the market"""
 
-    foraging_data = load_foraging_data()
+    gamemanita_data = load_gamemanita_data()
 
     # flattened lookup for all item prices from game data
     price_lookup = {}
-    foraging_table = foraging_data.get("foraging_table", {})
+    foraging_table = gamemanita_data.get("foraging_table", {})
     for category_list in foraging_table.values():
         for item in category_list:
             price_lookup[item["name"]] = item.get("price", 0)
@@ -284,7 +338,7 @@ def market_sell(player_name, save_file, game_dictionary):
         player_info = game_dictionary["player_information"]
 
         if not inventory:
-            print("\n[!] Your backpack is empty. Go foraging first!")
+            print("\nYour backpack is empty. Go foraging first!")
             back_to_main_menu(player_name, save_file, game_dictionary)
 
         print("\n" + "=" * 100)
@@ -347,7 +401,7 @@ def get_active_merchants(data):
 
 
 def merchant_interaction(
-    player_name, save_file, game_dictionary, foraging_data, merchant
+    player_name, save_file, game_dictionary, gamemanita_data, merchant
 ):
     """The individual shop menu for a specific merchant."""
 
@@ -377,16 +431,18 @@ def merchant_interaction(
     # merchandise update (every 1h)
     last_refresh = m_data.get("last_stock_refresh", 0)
     stock_names = m_data.get("current_stock", [])
-    all_possible = foraging_data["foraging_table"].get(specialty, [])
+    all_possible = gamemanita_data["foraging_table"].get(specialty, [])
 
     if (current_time - last_refresh > one_hour_in_seconds) or not stock_names:
-        num_to_show = random.randint(2, len(all_possible))
+        num_to_show = random.randint(2, min(6, len(all_possible)))
         chosen_items = random.sample(all_possible, num_to_show)
 
         stock_names = [item["name"] for item in chosen_items]
         m_data["current_stock"] = stock_names
         m_data["last_stock_refresh"] = current_time
-        print(f"\n[STOCK UPDATE] {merchant_name} has received a new shipment of {specialty}!")
+        print(
+            f"\n[STOCK UPDATE] {merchant_name} has received a new shipment of {specialty}!"
+        )
 
     game_dictionary["market_data"][merchant_name] = m_data
     merchant_rate = m_data["rate"]
@@ -418,31 +474,50 @@ def merchant_interaction(
             final_price = int(selected["price"] * merchant_rate)
 
             if game_dictionary["player_information"]["Gold"] >= final_price:
-                # Process Transaction
-                game_dictionary["player_information"]["Gold"] -= final_price
 
-                # Add to inventory
-                inv = game_dictionary["inventory"]
-                inv[selected["name"]] = inv.get(selected["name"], 0) + 1
+                if merchant_name == "Master of Pores":
 
-                print(f"\nPurchased {selected['name']} for {final_price} Gold!")
+                    if "recipe_book" not in game_dictionary:
+                        game_dictionary["recipe_book"] = []
+
+                    # Add to Recipe Book if they don't already know it
+                    if selected["name"] not in game_dictionary["recipe_book"]:
+                        # Process Transaction
+                        game_dictionary["player_information"]["Gold"] -= final_price
+
+                        game_dictionary["recipe_book"].append(selected["name"])
+                        print_recipe(selected["name"])
+                    else:
+                        print(f"\nYou already know how to make {selected['name']}!")
+                        print(f"Maybe choose something else?\n")
+
+                else:
+                    # Process Transaction
+                    game_dictionary["player_information"]["Gold"] -= final_price
+
+                    # Add item to inventory
+                    inventory = game_dictionary["inventory"]
+                    inventory[selected["name"]] = inventory.get(selected["name"], 0) + 1
+
+                    print(f"\nPurchased {selected['name']} for {final_price} Gold!")
 
             else:
-                print("\n[!] You don't have enough gold! Transaction cancelled")
+                print("\nYou don't have enough gold! Transaction cancelled")
+                buying = False
                 back_to_main_menu(player_name, save_file, game_dictionary)
 
         except (ValueError, IndexError):
-            print("\n[!] Invalid selection.")
+            print("\nInvalid selection.")
 
 
 def market_buy(player_name, save_file, game_dictionary):
     """Buying items at the market"""
 
-    foraging_data = load_foraging_data()
-    active_merchants = get_active_merchants(foraging_data)
+    gamemanita_data = load_gamemanita_data()
+    active_merchants = get_active_merchants(gamemanita_data)
 
     if not active_merchants:
-        print("\n[!] The stalls are empty. Check back later (or earlier!)")
+        print("\nThe stalls are empty. Check back later (or earlier!)")
         back_to_main_menu(player_name, save_file, game_dictionary)
 
     while True:
@@ -468,14 +543,201 @@ def market_buy(player_name, save_file, game_dictionary):
                     player_name,
                     save_file,
                     game_dictionary,
-                    foraging_data,
+                    gamemanita_data,
                     active_merchants[idx],
                 )
             else:
-                print("[!] That stall doesn't exist.")
+                print("That stall doesn't exist.")
                 back_to_main_menu(player_name, save_file, game_dictionary)
         except ValueError:
-            print("[!] Please enter a number.")
+            print("Please enter a number.")
+
+
+def print_recipe(recipe_name):
+    """Print recipe with ASCII art"""
+
+    gamemanita_data = load_gamemanita_data()
+
+    recipe_list = gamemanita_data["foraging_table"].get("recipes", [])
+    recipe_info = next(
+        (
+            r
+            for r in recipe_list
+            if r["name"].capitalize().strip() == recipe_name.capitalize().strip()
+        ),
+        None,
+    )
+    ingredients = recipe_info.get("ingredients", [])
+
+    CREAM = "\033[38;2;255;253;208m"
+    RESET = "\033[0m"
+
+    print(
+        f"{CREAM}    ____________________________________   ____________________________________{RESET}"
+    )
+    print(
+        f"{CREAM}.-/|                                    \ /                                    |\-.{RESET}"
+    )
+    print(
+        f"{CREAM}||||                                     |                                     ||||{RESET}"
+    )
+    print(
+        f"{CREAM}||||  {recipe_name.upper():^33}  |                                     ||||{RESET}"
+    )  # Title centered
+    print(
+        f"{CREAM}||||                                     |                                     ||||{RESET}"
+    )
+    print(
+        f"{CREAM}||||                                     |                                     ||||{RESET}"
+    )
+    for ingr in ingredients:
+        # Left page: 1 [Ingredient] padded to 34 chars
+        # The space between |||| and | is exactly 37 characters total
+        print(
+            f"{CREAM}|||| 1 {ingr:<33} |                                     ||||{RESET}"
+        )
+    for _ in range(max(0, 7 - len(ingredients))):
+        print(
+            f"{CREAM}||||                                     |                                     ||||{RESET}"
+        )
+    print(
+        f"{CREAM}||||____________________________________ | ____________________________________||||{RESET}"
+    )
+    print(
+        f"{CREAM}||/=====================================\|/=====================================\||{RESET}"
+    )
+    print(
+        f"{CREAM}`--------------------------------------~___~-------------------------------------''{RESET}"
+    )
+
+
+def cooking(player_name, save_file, game_dictionary):
+    """Action: cooking"""
+
+    gamemanita_data = load_gamemanita_data()
+
+    recipe_book = game_dictionary.get("recipe_book", [])
+    inventory = game_dictionary.get("inventory", {})
+    rarity_table = gamemanita_data.get("rarity_time_xp", [])
+    all_recipes = gamemanita_data["foraging_table"]["recipes"]
+
+    if not recipe_book:
+        print("Your recipe book is empty. Visit a merchant at the market!\n")
+        back_to_main_menu(player_name, save_file, game_dictionary)
+
+    # Get the master list of recipe details from gamedata
+    master_recipe_list = gamemanita_data["foraging_table"].get("recipes", [])
+
+    can_cook_anything = False
+
+    for recipe_name in recipe_book:
+        # Find the details (ingredients) for this recipe
+        details = next(
+            (r for r in master_recipe_list if r["name"] == recipe_name), None
+        )
+
+        if details:
+            ingredients = details.get("ingredients", [])
+
+            # Logic: Do we have at least 1 of everything?
+            # Change '>' to '>=' if your recipes require specific amounts!
+            has_all = all(inventory.get(ing, 0) > 0 for ing in ingredients)
+
+            status = "[READY]" if has_all else "[MISSING INGREDIENTS]"
+            print(f"- {recipe_name:<20} {status}")
+
+            if has_all:
+                can_cook_anything = True
+
+    if can_cook_anything:
+
+        print("\n\n")
+        print(
+            "What would you like to cook? Type the name of the recipe, or 0 to go back to main menu"
+        )
+        choice_recipe = input("> ").capitalize().strip()
+
+        if choice_recipe == 0:
+            back_to_main_menu(player_name, save_file, game_dictionary)
+        else:
+            details = next(
+                (
+                    r
+                    for r in master_recipe_list
+                    if r["name"].capitalize().strip()
+                    == choice_recipe.capitalize().strip()
+                ),
+                None,
+            )
+            ingredients = details.get("ingredients", [])
+            has_all = all(inventory.get(ing, 0) > 0 for ing in ingredients)
+
+            if has_all:
+                print(f"\n\nCooking {choice_recipe}!")
+                for ing in ingredients:
+                    inventory[ing] = inventory.get(ing, 0) - 1
+                    if inventory[ing] <= 0:
+                        del inventory[ing]
+                for recipe in all_recipes:
+                    if (
+                        recipe["name"].capitalize().strip()
+                        == choice_recipe.capitalize().strip()
+                    ):
+                        recipe_rarity = recipe["rarity"]
+                for rarity in rarity_table:
+                    if rarity["type"] == recipe_rarity:
+                        recipe_time = 3 * rarity["time"]
+                        recipe_xp = 3 * rarity["time"]
+
+                ## show timer based on rarity
+                for i in range(recipe_time, 0, -1):
+                    print(
+                        f"Waiting... {i}s", end="\r"
+                    )  # \r overwrites the current line
+                    time.sleep(1)
+
+                ## announce cooking result
+                print(f"\n\nSuccess! You cooked a {choice_recipe}! (+{recipe_xp} XP)\n")
+                print(
+                    f"\nGive me an address (directory) so you can receive your PRIZE (a REAL recipe)!\n"
+                )
+                save_prize_dir = input("> ").strip()
+                print_real_recipe(choice_recipe, save_prize_dir)
+                ## update XP
+                game_dictionary["player_information"]["XP"] += recipe_xp
+                check_level_up(game_dictionary)
+
+                print("\nGoing back to the kitchen!")
+                cooking(player_name, save_file, game_dictionary)
+
+            else:
+                print(
+                    "\nNot enough ingredients to cook this recipe! Go foraging or visit a merchant at the market!\n"
+                )
+                cooking(player_name, save_file, game_dictionary)
+
+    else:
+
+        print(
+            "Not enough ingredients to cook! Go foraging or visit a merchant at the market!\n"
+        )
+        back_to_main_menu(player_name, save_file, game_dictionary)
+
+
+def print_real_recipe(recipe_name, save_prize_dir):
+    """Downloads a public file (recipe) using the raw.githubusercontent URL."""
+
+    recipe_name2 = recipe_name.replace(" ", "_").lower().strip()
+    url = f"https://raw.githubusercontent.com/LedaKatopodi/mushroom-recipes/refs/heads/main/{recipe_name2}.md"
+    response = requests.get(url)
+
+    if response.status_code == 200:
+        content = response.text
+
+    with open(f"{save_prize_dir}/{recipe_name2}.md", "w") as f:
+        f.write(content)
+
+    print(f"\nRecipe saved to {save_prize_dir}/{recipe_name2}.md. ENJOY!")
 
 
 def print_banner():
@@ -508,11 +770,12 @@ def main():
     print("Welcome to the AMaNITA game!\n")
     print_banner()
     time.sleep(1)
-    print("\n\nWhat's your name?\n")
-    time.sleep(1)
 
+    print("\n\nWhat's your name?\n")
     player_name = input("> ")
     player_name_lwr = player_name.lower()
+    time.sleep(1)
+
     print("Hi " + player_name + "!\n")
     time.sleep(1)
 
@@ -521,10 +784,10 @@ def main():
 
     if os.path.exists(save_file):
         print(
-            "We already have your history available, would you like to continue with the existing save file? [yes/no]"
+            "We already have your history available, would you like to continue with the existing save file? [yes/no]\n"
         )
-        time.sleep(1)
         use_save_file = input("> ")
+        time.sleep(1)
         if use_save_file == "yes" or use_save_file == "y":
             print("Alrighty! Loading up your history ^.^")
             time.sleep(1)
