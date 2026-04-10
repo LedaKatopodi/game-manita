@@ -34,7 +34,7 @@ def import_quest(quest_file, game_dictionary):
     
     runtime = 0
     with open(quest_file, "r") as f:
-        for line in file:
+        for line in f:
             clean_line = line.strip()
             if clean_line:
                 runtime += float(clean_line)
@@ -802,7 +802,7 @@ def main():
     time.sleep(1)
 
     current_directory = os.getcwd()
-    save_file = current_directory + "/" + player_name_lwr + ".json"
+    save_file = current_directory + "/." + player_name_lwr + ".json"
 
     if os.path.exists(save_file):
         print(
