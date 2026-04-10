@@ -29,6 +29,22 @@ def new_game(player_name):
     return game_dictionary
 
 
+def import_quest(quest_file, game_dictionary):
+    """Checks if any new quests (AMaNITA runs have ben completed an updates the player's information"""
+    
+    runtime = 0
+    with open(quest_file, "r") as f:
+        for line in file:
+            clean_line = line.strip()
+            if clean_line:
+                runtime += float(clean_line)
+                
+    new_xp = round(runtime/9.84, 0)
+    game_dictionary["player_information"]["XP"] += new_xp
+    new_gold = round(runtime*2.73/96, 0)
+    game_dictionary["player_information"]["Gold"] += new_gold
+    
+
 def menu_options():
     """Prints available actions"""
 
@@ -487,12 +503,18 @@ def merchant_interaction(
 
                         game_dictionary["recipe_book"].append(selected["name"])
                         print_recipe(selected["name"])
+<<<<<<< HEAD
                         time.sleep(1)
                         
                     else:
                         print(f"\nYou already know how to make {selected['name']}!")
                         print(f"Maybe choose something else?\n")
                         time.sleep(1)
+=======
+                    else:
+                        print(f"\nYou already know how to make {selected['name']}!")
+                        print(f"Maybe choose something else?\n")
+>>>>>>> d480bc3f4844d862f47c33bfe4e7a2eaa17c0167
 
                 else:
                     # Process Transaction
@@ -817,7 +839,21 @@ def main():
     else:
         game_dictionary = new_game(player_name)
 
+<<<<<<< HEAD
     print("\n")
+=======
+    current_directory = os.getcwd()
+    quest_file = current_directory + "/." + player_name_lwr + ".quest.txt"
+    if os.path.exists(quest_file):
+        print("We detected you went on a quest!")
+        print("Awarding you your XP and Gold!\n")
+        
+        import_quest(quest_file, game_dictionary)
+        time.sleep(1)
+        
+        
+    print("What are you feeling up to?\n")
+>>>>>>> d480bc3f4844d862f47c33bfe4e7a2eaa17c0167
     menu_options()
     time.sleep(1)
 
