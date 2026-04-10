@@ -2,20 +2,28 @@
     "player_information": {
         "Name": "Leda",
         "Level": 3,
-        "XP": 123,
-        "Gold": 12
+        "XP": 508,
+        "Gold": 3
     },
     "inventory": {
-        "Ginger": 1,
+        "Ginger": 2,
         "Porcini": 1,
         "King Oyster Mushroom": 1,
         "Ice": 1,
         "Bourbon": 1,
         "Button Mushroom": 1,
         "Shiitake Mushroom": 1,
-        "Beech Mushroom": 1,
+        "Beech Mushroom": 2,
         "Cream": 1,
-        "Thyme": 1
+        "Thyme": 2,
+        "Oregano": 6,
+        "Butter": 1,
+        "Dill": 2,
+        "Mint": 4,
+        "Basil": 1,
+        "Maitake Mushroom": 1,
+        "Chives": 2,
+        "Amanita muscaria": 1
     },
     "market_data": {
         "AMaNITA": {
@@ -32,18 +40,17 @@
             "last_stock_refresh": 1775562262.192462
         },
         "SeqTagger": {
-            "rate": 1.21,
-            "last_update": 1775551883.0162258,
+            "rate": 1.0,
+            "last_update": 1775836331.5014904,
             "current_stock": [
-                "Garlic",
-                "Thyme",
-                "Chives",
-                "Oregano",
-                "Basil",
                 "Dill",
-                "Mint"
+                "Ginger",
+                "Basil",
+                "Garlic",
+                "Chives",
+                "Oregano"
             ],
-            "last_stock_refresh": 1775562390.8121119
+            "last_stock_refresh": 1775836331.5014904
         },
         "Master of Pores": {
             "rate": 1.53,
@@ -57,23 +64,15 @@
             "last_stock_refresh": 1775821873.1847806
         },
         "NanoConsensus": {
-            "rate": 1.43,
-            "last_update": 1775562359.7810886,
+            "rate": 1.4,
+            "last_update": 1775836340.3208134,
             "current_stock": [
-                "Cream",
-                "Ice",
+                "Butter",
                 "Olive Oil",
-                "Ramen",
-                "Milk",
-                "Vanilla Extract",
-                "Cheese",
-                "Tortilla",
-                "Pasta",
-                "Tomato",
-                "Bourbon",
-                "Rice"
+                "Rice",
+                "Ramen"
             ],
-            "last_stock_refresh": 1775562359.7810886
+            "last_stock_refresh": 1775836340.3208134
         }
     },
     "recipe_book": [
