@@ -487,9 +487,12 @@ def merchant_interaction(
 
                         game_dictionary["recipe_book"].append(selected["name"])
                         print_recipe(selected["name"])
+                        time.sleep(1)
+                        
                     else:
                         print(f"\nYou already know how to make {selected['name']}!")
                         print(f"Maybe choose something else?\n")
+                        time.sleep(1)
 
                 else:
                     # Process Transaction

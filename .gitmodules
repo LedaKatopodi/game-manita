@@ -1,0 +1,3 @@
+[submodule "game-manita"]
+	path = game-manita
+	url = https://github.com/LedaKatopodi/game-manita

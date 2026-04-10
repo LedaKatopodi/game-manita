@@ -3,7 +3,7 @@
         "Name": "Leda",
         "Level": 3,
         "XP": 123,
-        "Gold": 25
+        "Gold": 12
     },
     "inventory": {
         "Ginger": 1,
@@ -12,10 +12,10 @@
         "Ice": 1,
         "Bourbon": 1,
         "Button Mushroom": 1,
-        "Shiitake Mushroom" : 1,
+        "Shiitake Mushroom": 1,
         "Beech Mushroom": 1,
         "Cream": 1,
-        "Thyme" : 1
+        "Thyme": 1
     },
     "market_data": {
         "AMaNITA": {
@@ -46,24 +46,15 @@
             "last_stock_refresh": 1775562390.8121119
         },
         "Master of Pores": {
-            "rate": 2.33,
-            "last_update": 1775557108.5267305,
+            "rate": 1.53,
+            "last_update": 1775821873.1847806,
             "current_stock": [
-                "Mushroom Quesadillas",
-                "Mushroom Ramen",
-                "Mushroom Ice Cream",
-                "Mushroom Tart",
-                "Mushroom Risotto",
-                "Mushroom Soup",
-                "Mushroom Burger",
-                "Mushroom Pasta",
-                "Stuffed Mushrooms",
                 "Mushroom Pizza",
-                "Mushroom Dumplings",
-                "Mushroom Souvlaki",
-                "Mint Julep"
+                "Mint Julep",
+                "Mushroom Tart",
+                "Mushroom Soup"
             ],
-            "last_stock_refresh": 1775557108.5267305
+            "last_stock_refresh": 1775821873.1847806
         },
         "NanoConsensus": {
             "rate": 1.43,
@@ -88,6 +79,7 @@
     "recipe_book": [
         "Mint Julep",
         "Mushroom Ramen",
-        "Mushroom Soup"
+        "Mushroom Soup",
+        "Mushroom Pizza"
     ]
 }
