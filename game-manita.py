@@ -28,6 +28,21 @@ def new_game(player_name):
 
     return game_dictionary
 
+def import_quest(quest_file, game_dictionary):
+    """Checks if any new quests (AMaNITA runs have ben completed an updates the player's information"""
+    
+    runtime = 0
+    with open(quest_file, "r") as f:
+        for line in file:
+            clean_line = line.strip()
+            if clean_line:
+                runtime += float(clean_line)
+                
+    new_xp = runtime/9.84
+    game_dictionary["player_information"]["XP"] += new_xp
+    new_gold = runtime*2.73/96
+    game_dictionary["player_information"]["Gold"] += new_gold
+    
 
 def menu_options():
     """Prints available actions"""
@@ -814,7 +829,17 @@ def main():
     else:
         game_dictionary = new_game(player_name)
 
-    print("\n")
+    current_directory = os.getcwd()
+    quest_file = current_directory + "/." + player_name_lwr + ".quest.txt"
+    if os.path.exists(quest_file):
+        print("We detected you went on a quest!")
+        print("Awarding you your XP and Gold!\n")
+        
+        import_quest(quest_file, game_dictionary)
+        time.sleep(1)
+        
+        
+    print("What are you feeling up to?\n")
     menu_options()
     time.sleep(1)
 
