@@ -44,6 +44,9 @@ def import_quest(quest_file, game_dictionary):
     new_gold = round(runtime*2.73/96, 0)
     game_dictionary["player_information"]["Gold"] += new_gold
     
+    check_level_up(game_dictionary)
+    os.remove(quest_file)
+    
 
 def menu_options():
     """Prints available actions"""
@@ -503,18 +506,16 @@ def merchant_interaction(
 
                         game_dictionary["recipe_book"].append(selected["name"])
                         print_recipe(selected["name"])
-<<<<<<< HEAD
                         time.sleep(1)
                         
                     else:
                         print(f"\nYou already know how to make {selected['name']}!")
                         print(f"Maybe choose something else?\n")
                         time.sleep(1)
-=======
+
                     else:
                         print(f"\nYou already know how to make {selected['name']}!")
                         print(f"Maybe choose something else?\n")
->>>>>>> d480bc3f4844d862f47c33bfe4e7a2eaa17c0167
 
                 else:
                     # Process Transaction
