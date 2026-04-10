@@ -28,20 +28,45 @@ def new_game(player_name):
 
     return game_dictionary
 
-def import_quest(quest_file, game_dictionary):
+
+def load_gamemanita_data():
+    """Loads the JSON only if gamemanita_data is still None."""
+
+    global gamemanita_data
+
+    # This is the "If needed, once" logic
+    if gamemanita_data is None:
+        filename = ".game-manita.data.json"
+
+        if os.path.exists(filename):
+            with open(filename, "r") as f:
+                gamemanita_data = json.load(f)
+
+    return gamemanita_data
+  
+  
+def import_quest(quest_file, save_file, game_dictionary):
     """Checks if any new quests (AMaNITA runs have ben completed an updates the player's information"""
     
     runtime = 0
     with open(quest_file, "r") as f:
-        for line in file:
+        for line in f:
             clean_line = line.strip()
             if clean_line:
                 runtime += float(clean_line)
                 
-    new_xp = runtime/9.84
+    new_xp = round(runtime/9.84, 0)
     game_dictionary["player_information"]["XP"] += new_xp
-    new_gold = runtime*2.73/96
+    new_gold = round(runtime*2.73/96, 0)
     game_dictionary["player_information"]["Gold"] += new_gold
+    
+    with open(save_file, "w") as f:
+            json.dump(game_dictionary, f, indent=4)
+        print("Game data saved successfully!")
+        time.sleep(1)
+        
+    check_level_up(game_dictionary)
+    os.remove(quest_file)
     
 
 def menu_options():
@@ -202,22 +227,6 @@ def show_recipe_book(player_name, save_file, game_dictionary):
             back_to_main_menu(player_name, save_file, game_dictionary)
         else:
             print("Invalid option >.<")
-
-
-def load_gamemanita_data():
-    """Loads the JSON only if gamemanita_data is still None."""
-
-    global gamemanita_data
-
-    # This is the "If needed, once" logic
-    if gamemanita_data is None:
-        filename = "game-manita.data.json"
-
-        if os.path.exists(filename):
-            with open(filename, "r") as f:
-                gamemanita_data = json.load(f)
-
-    return gamemanita_data
 
 
 def go_foraging(player_name, save_file, game_dictionary):
@@ -502,9 +511,12 @@ def merchant_interaction(
 
                         game_dictionary["recipe_book"].append(selected["name"])
                         print_recipe(selected["name"])
+                        time.sleep(1)
+                        
                     else:
                         print(f"\nYou already know how to make {selected['name']}!")
                         print(f"Maybe choose something else?\n")
+                        time.sleep(1)
 
                 else:
                     # Process Transaction
@@ -795,7 +807,7 @@ def main():
     time.sleep(1)
 
     current_directory = os.getcwd()
-    save_file = current_directory + "/" + player_name_lwr + ".json"
+    save_file = current_directory + "/." + player_name_lwr + ".json"
 
     if os.path.exists(save_file):
         print(
@@ -829,13 +841,15 @@ def main():
     else:
         game_dictionary = new_game(player_name)
 
+    print("\n")
+
     current_directory = os.getcwd()
     quest_file = current_directory + "/." + player_name_lwr + ".quest.txt"
     if os.path.exists(quest_file):
         print("We detected you went on a quest!")
         print("Awarding you your XP and Gold!\n")
         
-        import_quest(quest_file, game_dictionary)
+        import_quest(quest_file, save_file, game_dictionary)
         time.sleep(1)
         
         
@@ -849,3 +863,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
+
