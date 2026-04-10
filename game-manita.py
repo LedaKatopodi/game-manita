@@ -61,9 +61,9 @@ def import_quest(quest_file, save_file, game_dictionary):
     game_dictionary["player_information"]["Gold"] += new_gold
     
     with open(save_file, "w") as f:
-            json.dump(game_dictionary, f, indent=4)
-        print("Game data saved successfully!")
-        time.sleep(1)
+        json.dump(game_dictionary, f, indent=4)
+    print("Game data saved successfully!")
+    time.sleep(1)
         
     check_level_up(game_dictionary)
     os.remove(quest_file)
