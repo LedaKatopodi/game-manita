@@ -19,7 +19,7 @@
             {"name": "Shiitake Mushroom", "rarity": "common", "chance": [31, 40], "description": "", "price": 15},
             {"name": "Enoki Mushroom", "rarity": "common", "chance": [41, 50], "description": "", "price": 10},
             {"name": "Maitake Mushroom", "rarity": "common", "chance": [51, 60], "description": "", "price": 15},
-            {"name": "Beech Mushroom", "rarity": "common", "chance": [51, 60], "description": "", "price": 10},
+            {"name": "Beech Mushroom", "rarity": "common", "chance": [61, 70], "description": "", "price": 10},
             {"name": "Oyster Mushroom", "rarity": "rare", "chance": [71, 75], "description": "", "price": 25},
             {"name": "Chanterelle", "rarity": "rare", "chance": [76, 80], "description": "", "price": 15},
             {"name": "Porcini", "rarity": "rare", "chance": [81, 85], "description": "", "price": 15},
