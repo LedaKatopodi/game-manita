@@ -29,7 +29,23 @@ def new_game(player_name):
     return game_dictionary
 
 
-def import_quest(quest_file, game_dictionary):
+def load_gamemanita_data():
+    """Loads the JSON only if gamemanita_data is still None."""
+
+    global gamemanita_data
+
+    # This is the "If needed, once" logic
+    if gamemanita_data is None:
+        filename = ".game-manita.data.json"
+
+        if os.path.exists(filename):
+            with open(filename, "r") as f:
+                gamemanita_data = json.load(f)
+
+    return gamemanita_data
+  
+  
+def import_quest(quest_file, save_file, game_dictionary):
     """Checks if any new quests (AMaNITA runs have ben completed an updates the player's information"""
     
     runtime = 0
@@ -44,6 +60,11 @@ def import_quest(quest_file, game_dictionary):
     new_gold = round(runtime*2.73/96, 0)
     game_dictionary["player_information"]["Gold"] += new_gold
     
+    with open(save_file, "w") as f:
+            json.dump(game_dictionary, f, indent=4)
+        print("Game data saved successfully!")
+        time.sleep(1)
+        
     check_level_up(game_dictionary)
     os.remove(quest_file)
     
@@ -206,22 +227,6 @@ def show_recipe_book(player_name, save_file, game_dictionary):
             back_to_main_menu(player_name, save_file, game_dictionary)
         else:
             print("Invalid option >.<")
-
-
-def load_gamemanita_data():
-    """Loads the JSON only if gamemanita_data is still None."""
-
-    global gamemanita_data
-
-    # This is the "If needed, once" logic
-    if gamemanita_data is None:
-        filename = "game-manita.data.json"
-
-        if os.path.exists(filename):
-            with open(filename, "r") as f:
-                gamemanita_data = json.load(f)
-
-    return gamemanita_data
 
 
 def go_foraging(player_name, save_file, game_dictionary):
@@ -844,7 +849,7 @@ def main():
         print("We detected you went on a quest!")
         print("Awarding you your XP and Gold!\n")
         
-        import_quest(quest_file, game_dictionary)
+        import_quest(quest_file, save_file, game_dictionary)
         time.sleep(1)
         
         
