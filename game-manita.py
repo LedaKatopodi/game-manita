@@ -836,9 +836,8 @@ def main():
     else:
         game_dictionary = new_game(player_name)
 
-<<<<<<< HEAD
     print("\n")
-=======
+
     current_directory = os.getcwd()
     quest_file = current_directory + "/." + player_name_lwr + ".quest.txt"
     if os.path.exists(quest_file):
@@ -850,7 +849,6 @@ def main():
         
         
     print("What are you feeling up to?\n")
->>>>>>> d480bc3f4844d862f47c33bfe4e7a2eaa17c0167
     menu_options()
     time.sleep(1)
 
@@ -860,3 +858,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+
+
