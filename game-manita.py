@@ -513,10 +513,6 @@ def merchant_interaction(
                         print(f"Maybe choose something else?\n")
                         time.sleep(1)
 
-                    else:
-                        print(f"\nYou already know how to make {selected['name']}!")
-                        print(f"Maybe choose something else?\n")
-
                 else:
                     # Process Transaction
                     game_dictionary["player_information"]["Gold"] -= final_price
