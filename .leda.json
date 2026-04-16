@@ -2,6 +2,7 @@
     "player_information": {
         "Name": "Leda",
         "Level": 3,
+<<<<<<< HEAD
         "XP": 508,
         "Gold": 3
     },
@@ -24,6 +25,17 @@
         "Maitake Mushroom": 1,
         "Chives": 2,
         "Amanita muscaria": 1
+=======
+        "XP": 129,
+        "Gold": 25
+    },
+    "inventory": {
+        "Ginger": 1,
+        "Porcini": 1,
+        "King Oyster Mushroom": 1,
+        "Ice": 1,
+        "Bourbon": 1
+>>>>>>> 3b10b54 (aes improvements)
     },
     "market_data": {
         "AMaNITA": {
@@ -40,6 +52,7 @@
             "last_stock_refresh": 1775562262.192462
         },
         "SeqTagger": {
+<<<<<<< HEAD
             "rate": 1.0,
             "last_update": 1775836331.5014904,
             "current_stock": [
@@ -73,12 +86,69 @@
                 "Ramen"
             ],
             "last_stock_refresh": 1775836340.3208134
+=======
+            "rate": 1.21,
+            "last_update": 1775551883.0162258,
+            "current_stock": [
+                "Garlic",
+                "Thyme",
+                "Chives",
+                "Oregano",
+                "Basil",
+                "Dill",
+                "Mint"
+            ],
+            "last_stock_refresh": 1775562390.8121119
+        },
+        "Master of Pores": {
+            "rate": 2.33,
+            "last_update": 1775557108.5267305,
+            "current_stock": [
+                "Mushroom Quesadillas",
+                "Mushroom Ramen",
+                "Mushroom Ice Cream",
+                "Mushroom Tart",
+                "Mushroom Risotto",
+                "Mushroom Soup",
+                "Mushroom Burger",
+                "Mushroom Pasta",
+                "Stuffed Mushrooms",
+                "Mushroom Pizza",
+                "Mushroom Dumplings",
+                "Mushroom Souvlaki",
+                "Mint Julep"
+            ],
+            "last_stock_refresh": 1775557108.5267305
+        },
+        "NanoConsensus": {
+            "rate": 1.43,
+            "last_update": 1775562359.7810886,
+            "current_stock": [
+                "Cream",
+                "Ice",
+                "Olive Oil",
+                "Ramen",
+                "Milk",
+                "Vanilla Extract",
+                "Cheese",
+                "Tortilla",
+                "Pasta",
+                "Tomato",
+                "Bourbon",
+                "Rice"
+            ],
+            "last_stock_refresh": 1775562359.7810886
+>>>>>>> 3b10b54 (aes improvements)
         }
     },
     "recipe_book": [
         "Mint Julep",
         "Mushroom Ramen",
+<<<<<<< HEAD
         "Mushroom Soup",
         "Mushroom Pizza"
+=======
+        "Mushroom Soup"
+>>>>>>> 3b10b54 (aes improvements)
     ]
 }
