@@ -43,31 +43,31 @@ def load_gamemanita_data():
                 gamemanita_data = json.load(f)
 
     return gamemanita_data
-  
-  
+
+
 def import_quest(quest_file, save_file, game_dictionary):
     """Checks if any new quests (AMaNITA runs have ben completed an updates the player's information"""
-    
+
     runtime = 0
     with open(quest_file, "r") as f:
         for line in f:
             clean_line = line.strip()
             if clean_line:
                 runtime += float(clean_line)
-                
-    new_xp = round(runtime/9.84, 0)
+
+    new_xp = round(runtime / 9.84, 0)
     game_dictionary["player_information"]["XP"] += new_xp
-    new_gold = round(runtime*2.73/96, 0)
+    new_gold = round(runtime * 2.73 / 96, 0)
     game_dictionary["player_information"]["Gold"] += new_gold
-    
+
     with open(save_file, "w") as f:
         json.dump(game_dictionary, f, indent=4)
     print("Game data saved successfully!")
     time.sleep(1)
-        
+
     check_level_up(game_dictionary)
     os.remove(quest_file)
-    
+
 
 def menu_options():
     """Prints available actions"""
@@ -324,8 +324,8 @@ def check_level_up(game_dictionary):
         print(f"Next level requires: {xp_next_lv} XP")
         time.sleep(1)
 
-        current_xp =- xp_needed
-        if current_xp >= xp_next_lv
+        current_xp = -xp_needed
+        if current_xp >= xp_next_lv:
             check_level_up(game_dictionary)
 
         return True
@@ -463,6 +463,9 @@ def merchant_interaction(
     stock_names = m_data.get("current_stock", [])
     all_possible = gamemanita_data["foraging_table"].get(specialty, [])
 
+    banned_items = ["Amanita muscaria"]
+    filtered_stock = [item for item in all_possible if item["name"] not in banned_items]
+
     if (current_time - last_refresh > one_hour_in_seconds) or not stock_names:
         num_to_show = random.randint(2, min(6, len(all_possible)))
         chosen_items = random.sample(all_possible, num_to_show)
@@ -518,7 +521,7 @@ def merchant_interaction(
                         game_dictionary["recipe_book"].append(selected["name"])
                         print_recipe(selected["name"])
                         time.sleep(1)
-                        
+
                     else:
                         print(f"\nYou already know how to make {selected['name']}!")
                         print(f"Maybe choose something else?\n")
@@ -797,7 +800,7 @@ def print_cauldron():
         f"                      \\              / ",
         f"                       \\____________/",
         f"                      {RED}ooo{RESET}{ORANGE}OO-(_)-OO{RESET}{RED}ooo{RESET}",
-        f"-------------{RED}ooooooooo{RESET}{ORANGE}OOOO-(___)-OOOOO{RESET}{RED}ooooooooo{RESET}-------------"
+        f"-------------{RED}ooooooooo{RESET}{ORANGE}OOOO-(___)-OOOOO{RESET}{RED}ooooooooo{RESET}-------------",
     ]
 
     print("\n")
@@ -886,11 +889,10 @@ def main():
     if os.path.exists(quest_file):
         print("We detected you went on a quest!")
         print("Awarding you your XP and Gold!\n")
-        
+
         import_quest(quest_file, save_file, game_dictionary)
         time.sleep(1)
-        
-        
+
     print("What are you feeling up to?\n")
     menu_options()
     time.sleep(1)
@@ -901,4 +903,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
