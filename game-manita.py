@@ -62,7 +62,7 @@ def import_quest(quest_file, save_file, game_dictionary):
 
     with open(save_file, "w") as f:
         json.dump(game_dictionary, f, indent=4)
-    print("Game data saved successfully!")
+    type_print("Game data saved successfully!")
     time.sleep(1)
 
     check_level_up(game_dictionary)
@@ -72,7 +72,8 @@ def import_quest(quest_file, save_file, game_dictionary):
 def menu_options():
     """Prints available actions"""
 
-    print("Here are your available actions. Choose one to play, or press 0 to exit\n")
+    type_print("Here are your available actions. Choose one to play, or press 0 to exit\n")
+    time.sleep(1)
     print("0. Exit")
     print("1. Player information")
     print("2. Inventory")
@@ -85,7 +86,7 @@ def menu_options():
 
 
 def back_to_main_menu(player_name, save_file, game_dictionary):
-    print("\nTaking you back to main menu")
+    type_print("\nTaking you back to main menu")
     time.sleep(1)
 
     menu_options()
@@ -111,33 +112,34 @@ def select_menu_option(do_next, player_name, save_file, game_dictionary):
     elif do_next == 5:
         cooking(player_name, save_file, game_dictionary)
     elif do_next == 9:
-        print("Saving game data...")
+        type_print("Saving game data...")
         time.sleep(1)
         with open(save_file, "w") as f:
             json.dump(game_dictionary, f, indent=4)
-        print("Game data saved successfully!")
+        type_print("Game data saved successfully!")
         time.sleep(1)
 
         back_to_main_menu(player_name, save_file, game_dictionary)
     else:
-        print("Incorrect option")
-        print("Want to try again?")
+        type_print("Incorrect option")
+        type_print("Want to try again?")
         back_to_main_menu(player_name, save_file, game_dictionary)
 
 
 def exit_game(game_dictionary, save_file):
     """Exiting game and saving game data to file"""
 
-    print("Preparing to exit :()")
-    print("Saving game data...")
+    type_print("Preparing to exit :(")
+    type_print("Saving game data...")
     time.sleep(1)
 
     with open(save_file, "w") as f:
         json.dump(game_dictionary, f, indent=4)
-    print("Game data saved successfully!")
+    type_print("Game data saved successfully!")
     time.sleep(1)
 
-    print("\n\nThank you for playing, and hope to see you soon!")
+    type_print("\n\nThank you for playing, and hope to see you soon!")
+    time.sleep(0.5)
     print_banner()
     print("\n\n")
     time.sleep(1)
@@ -151,15 +153,15 @@ def show_player_info(player_name, save_file, game_dictionary):
     player_info = game_dictionary["player_information"]
 
     print("\n" + "=" * 100)
-    print(player_name + ": Player Info")
+    type_print(player_name + ": Player Info")
     print("=" * 100)
     for key, value in player_info.items():
         print(f"{key:<15}: {value}")
     print("=" * 100 + "\n")
     time.sleep(1)
 
-    print("That was your player info")
-    print("What's next?\n")
+    type_print("That was your player info")
+    type_print("What's next?\n")
     back_to_main_menu(player_name, save_file, game_dictionary)
 
 
@@ -169,7 +171,7 @@ def show_inventory(player_name, save_file, game_dictionary):
     inventory = game_dictionary["inventory"]
 
     print("\n" + "=" * 100)
-    print(player_name + "'s Inventory")
+    type_print(player_name + "'s Inventory")
     print("=" * 100)
     for key, value in inventory.items():
         print(f"{key.capitalize():<30}: {value}")
@@ -181,8 +183,8 @@ def show_inventory(player_name, save_file, game_dictionary):
         print("\n")
     time.sleep(1)
 
-    print("That was your inventory")
-    print("What's next?\n")
+    type_print("That was your inventory")
+    type_print("What's next?\n")
 
     recipe_book = game_dictionary.get("recipe_book", [])
     if recipe_book:
@@ -195,7 +197,7 @@ def show_inventory(player_name, save_file, game_dictionary):
         elif choice == 1:
             show_recipe_book(player_name, save_file, game_dictionary)
         else:
-            print("Unknown option >.<")
+            type_print("Unknown option >.<")
             back_to_main_menu(player_name, save_file, game_dictionary)
     else:
         back_to_main_menu(player_name, save_file, game_dictionary)
@@ -207,7 +209,7 @@ def show_recipe_book(player_name, save_file, game_dictionary):
     recipe_book = game_dictionary.get("recipe_book", [])
 
     print("\n" + "=" * 100)
-    print(player_name + "'s Recipe Book (Known Recipes)")
+    type_print(player_name + "'s Recipe Book (Known Recipes)")
     print("=" * 100)
     for i, recipe_name in enumerate(game_dictionary["recipe_book"], 1):
         print(f"{i:<4} {recipe_name}")
@@ -216,17 +218,17 @@ def show_recipe_book(player_name, save_file, game_dictionary):
 
     flip_recipe_book = True
     while flip_recipe_book:
-        print("Do you want to look up a specific recipe [yes/no]\n")
+        type_print("Do you want to look up a specific recipe [yes/no]\n")
         choice = input("> ").lower()
         if choice == "yes" or choice == "y":
-            print("Type the recipe you would like to access")
+            type_print("Type the recipe you would like to access")
             choice_recipe = input("> ").capitalize().strip()
             print_recipe(choice_recipe)
         elif choice == "no" or choice == "n":
             flip_recipe_book = False
             back_to_main_menu(player_name, save_file, game_dictionary)
         else:
-            print("Invalid option >.<")
+            type_print("Invalid option >.<")
 
 
 def go_foraging(player_name, save_file, game_dictionary):
@@ -263,12 +265,13 @@ def go_foraging(player_name, save_file, game_dictionary):
 
     ## show timer based on rarity
     for i in range(foraged_item_time, 0, -1):
-        print(f"Waiting... {i}s", end="\r")  # \r overwrites the current line
+        # print(f"Waiting... {i}s", end="\r")  # \r overwrites the current line
+        print(f"\rWaiting {i}s ", end="", flush=True)
         time.sleep(1)
 
     ## announce foraging result
     sel_cat = selected_category[:-1].capitalize()
-    print(
+    type_print(
         f"\n\nSuccess! You found a {sel_cat}: {foraged_item_name}! (+{foraged_item_xp} XP)\n"
     )
     ## update XP
@@ -279,16 +282,16 @@ def go_foraging(player_name, save_file, game_dictionary):
         game_dictionary["inventory"][foraged_item_name] += 1
     else:
         game_dictionary["inventory"][foraged_item_name] = 1
-    print(f"Inventory updated!")
+    type_print(f"Inventory updated!")
     time.sleep(1)
 
-    print("Keep foraging? [yes/no]\n")
+    type_print("Keep foraging? [yes/no]\n")
     choice = input("> ").lower()
     if choice == "yes" or choice == "y":
         go_foraging(player_name, save_file, game_dictionary)
     else:
         print("\n")
-        print("What's next?\n")
+        type_print("What's next?\n")
         back_to_main_menu(player_name, save_file, game_dictionary)
 
 
@@ -319,9 +322,9 @@ def check_level_up(game_dictionary):
 
         current_lv = game_dictionary["player_information"]["Level"]
         xp_next_lv = int(base_xp * (current_lv**exponent))
-        print(f"\nLEVEL UP! You are now Level {current_lv}!")
+        type_print(f"\nLEVEL UP! You are now Level {current_lv}!")
         time.sleep(1)
-        print(f"Next level requires: {xp_next_lv} XP")
+        type_print(f"Next level requires: {xp_next_lv} XP")
         time.sleep(1)
 
         current_xp = -xp_needed
@@ -336,8 +339,8 @@ def check_level_up(game_dictionary):
 def market(player_name, save_file, game_dictionary):
     """Going to the market to either sell or buy merchandise"""
 
-    print(f"\nWelcome to the Market!")
-    print("Would you like to [B]uy or [S]ell? ")
+    type_print(f"\nWelcome to the Market!")
+    type_print("Would you like to [B]uy or [S]ell?\n")
     choice = input("> ").lower()
 
     if choice == "s":
@@ -345,7 +348,7 @@ def market(player_name, save_file, game_dictionary):
     elif choice == "b":
         market_buy(player_name, save_file, game_dictionary)
     else:
-        print("Invalid option.\n")
+        type_print("Invalid option.\n")
         back_to_main_menu(player_name, save_file, game_dictionary)
 
 
@@ -368,11 +371,11 @@ def market_sell(player_name, save_file, game_dictionary):
         player_info = game_dictionary["player_information"]
 
         if not inventory:
-            print("\nYour backpack is empty. Go foraging first!")
+            type_print("\nYour backpack is empty. Go foraging first!\n")
             back_to_main_menu(player_name, save_file, game_dictionary)
 
         print("\n" + "=" * 100)
-        print(f"{player_name}'s Stall at the Market")
+        type_print(f"{player_name}'s Stall at the Market")
         print("=" * 100)
         print("0. Exit Market")
         # items with their individual prices
@@ -387,7 +390,7 @@ def market_sell(player_name, save_file, game_dictionary):
             # 3. Get User Input
             choice = int(input("\nWhich item to sell? (Number, or 0 to cancel): "))
             if choice == 0:
-                print("Leaving the market stalls...")
+                type_print("Leaving the market stalls...\n")
                 selling = False
                 back_to_main_menu(player_name, save_file, game_dictionary)
 
@@ -411,16 +414,16 @@ def market_sell(player_name, save_file, game_dictionary):
                 if inventory[item_to_sell] == 0:
                     del inventory[item_to_sell]
 
-                print(
+                type_print(
                     f"\n[Success] Sold {qty_to_sell}x {item_to_sell} for {total_gold} Gold!"
                 )
-                print(f"Current Balance: {player_info['Gold']} Gold")
+                type_print(f"Current Balance: {player_info['Gold']} Gold")
             else:
-                print("\n[Error] Invalid quantity. Transaction cancelled.")
+                type_print("\n[Error] Invalid quantity. Transaction cancelled.")
                 back_to_main_menu(player_name, save_file, game_dictionary)
 
         except (ValueError, IndexError):
-            print("\n[Error] Invalid selection. Please enter a number from the list.")
+            type_print("\n[Error] Invalid selection. Please enter a number from the list.")
 
 
 def get_active_merchants(data):
@@ -435,8 +438,8 @@ def merchant_interaction(
 ):
     """The individual shop menu for a specific merchant."""
 
-    print(f"\n--- You are at {merchant['name']}'s stall ---")
-    print(f"Greetings, traveler!\n")
+    type_print(f"\n--- You are at {merchant['name']}'s stall ---")
+    type_print(f"Greetings, traveler!\n")
 
     if "market_data" not in game_dictionary:
         game_dictionary["market_data"] = {}
@@ -456,24 +459,25 @@ def merchant_interaction(
         low, high = merchant.get("mark_up", [1.0, 1.0])
         m_data["rate"] = round(random.uniform(low, high), 2)
         m_data["last_update"] = current_time
-        print(f"\n[PRICE UPDATE] {merchant_name} has adjusted their price rates.")
+        type_print(f"\n[PRICE UPDATE] {merchant_name} has adjusted their price rates.")
 
     # merchandise update (every 1h)
+    banned_items = ["Amanita muscaria"]
     last_refresh = m_data.get("last_stock_refresh", 0)
     stock_names = m_data.get("current_stock", [])
+    stock_names = [item for item in stock_names if item.strip() not in banned_items]
     all_possible = gamemanita_data["foraging_table"].get(specialty, [])
-
-    banned_items = ["Amanita muscaria"]
-    filtered_stock = [item for item in all_possible if item["name"] not in banned_items]
+    all_possible = [item for item in all_possible if item["name"].strip() not in banned_items]
 
     if (current_time - last_refresh > one_hour_in_seconds) or not stock_names:
         num_to_show = random.randint(2, min(6, len(all_possible)))
         chosen_items = random.sample(all_possible, num_to_show)
+        chosen_items = [item for item in chosen_items if item["name"].strip() not in banned_items]
 
         stock_names = [item["name"] for item in chosen_items]
         m_data["current_stock"] = stock_names
         m_data["last_stock_refresh"] = current_time
-        print(
+        type_print(
             f"\n[STOCK UPDATE] {merchant_name} has received a new shipment of {specialty}!"
         )
 
@@ -494,10 +498,10 @@ def merchant_interaction(
             print(f"{i}. {item['name']:<30} | Cost: {price:>10} Gold")
         print("=" * 100)
 
-        print("\nWhat would you like to buy?")
+        type_print("\nWhat would you like to buy?")
         choice = input("> ").strip()
         if choice == "0":
-            print("Leaving the market stalls...")
+            type_print("Leaving the market stalls...")
             buying = False
             market_buy(player_name, save_file, game_dictionary)
 
@@ -523,8 +527,8 @@ def merchant_interaction(
                         time.sleep(1)
 
                     else:
-                        print(f"\nYou already know how to make {selected['name']}!")
-                        print(f"Maybe choose something else?\n")
+                        type_print(f"\nYou already know how to make {selected['name']}!")
+                        type_print(f"Maybe choose something else?\n")
                         time.sleep(1)
 
                 else:
@@ -535,15 +539,15 @@ def merchant_interaction(
                     inventory = game_dictionary["inventory"]
                     inventory[selected["name"]] = inventory.get(selected["name"], 0) + 1
 
-                    print(f"\nPurchased {selected['name']} for {final_price} Gold!")
+                    type_print(f"\nPurchased {selected['name']} for {final_price} Gold!")
 
             else:
-                print("\nYou don't have enough gold! Transaction cancelled")
+                type_print("\nYou don't have enough gold! Transaction cancelled")
                 buying = False
                 back_to_main_menu(player_name, save_file, game_dictionary)
 
         except (ValueError, IndexError):
-            print("\nInvalid selection.")
+            type_print("\nInvalid selection.")
 
 
 def market_buy(player_name, save_file, game_dictionary):
@@ -553,23 +557,27 @@ def market_buy(player_name, save_file, game_dictionary):
     active_merchants = get_active_merchants(gamemanita_data)
 
     if not active_merchants:
-        print("\nThe stalls are empty. Check back later (or earlier!)")
+        type_print("\nThe stalls are empty. Check back later (or earlier!)")
         back_to_main_menu(player_name, save_file, game_dictionary)
 
     while True:
         print("\n" + "=" * 100)
-        print("MARKET SQUARE")
+        type_print("MARKET SQUARE")
         print("=" * 100)
         print("0. Leave Market")
         for i, m in enumerate(active_merchants, 1):
             print(f"{i}. {m['name']} ({m.get('specialty', 'General Goods')})")
         print("-" * 100)
 
-        print("Whose stall would you like to visit?\n")
+        type_print("These are the available merchants.")
+        type_print("If you are looking for someone specific, check back later (or earlier!)\n")
+        time.sleep(1)
+
+        type_print("Whose stall would you like to visit?\n")
         choice = input("> ").strip()
 
         if choice == "0":
-            print("Leaving the market square for now")
+            type_print("Leaving the market square for now")
             back_to_main_menu(player_name, save_file, game_dictionary)
 
         try:
@@ -583,10 +591,10 @@ def market_buy(player_name, save_file, game_dictionary):
                     active_merchants[idx],
                 )
             else:
-                print("That stall doesn't exist.")
+                type_print("That stall doesn't exist.")
                 back_to_main_menu(player_name, save_file, game_dictionary)
         except ValueError:
-            print("Please enter a number.")
+            type_print("Please enter a number.")
 
 
 def print_recipe(recipe_name):
@@ -658,7 +666,7 @@ def cooking(player_name, save_file, game_dictionary):
     all_recipes = gamemanita_data["foraging_table"]["recipes"]
 
     if not recipe_book:
-        print("Your recipe book is empty. Visit a merchant at the market!\n")
+        type_print("Your recipe book is empty. Visit a merchant at the market!\n")
         back_to_main_menu(player_name, save_file, game_dictionary)
 
     # Get the master list of recipe details from gamedata
@@ -688,7 +696,7 @@ def cooking(player_name, save_file, game_dictionary):
     if can_cook_anything:
 
         print("\n\n")
-        print(
+        type_print(
             "What would you like to cook? Type the name of the recipe, or 0 to go back to main menu"
         )
         choice_recipe = input("> ").capitalize().strip()
@@ -711,7 +719,7 @@ def cooking(player_name, save_file, game_dictionary):
             print_recipe(choice_recipe)
 
             if has_all:
-                print(f"\n\nCooking {choice_recipe}!")
+                type_print(f"\n\nCooking {choice_recipe}!")
                 for ing in ingredients:
                     inventory[ing] = inventory.get(ing, 0) - 1
                     if inventory[ing] <= 0:
@@ -737,8 +745,8 @@ def cooking(player_name, save_file, game_dictionary):
                     time.sleep(1)
 
                 ## announce cooking result
-                print(f"\n\nSuccess! You cooked a {choice_recipe}! (+{recipe_xp} XP)\n")
-                print(
+                type_print(f"\n\nSuccess! You cooked a {choice_recipe}! (+{recipe_xp} XP)\n")
+                type_print(
                     f"\nGive me an address (directory) so you can receive your PRIZE (a REAL recipe)!\n"
                 )
                 save_prize_dir = input("> ").strip()
@@ -747,18 +755,18 @@ def cooking(player_name, save_file, game_dictionary):
                 game_dictionary["player_information"]["XP"] += recipe_xp
                 check_level_up(game_dictionary)
 
-                print("\nGoing back to the kitchen!")
+                type_print("\nGoing back to the kitchen!")
                 cooking(player_name, save_file, game_dictionary)
 
             else:
-                print(
+                type_print(
                     "\nNot enough ingredients to cook this recipe! Go foraging or visit a merchant at the market!\n"
                 )
                 cooking(player_name, save_file, game_dictionary)
 
     else:
 
-        print(
+        type_print(
             "Not enough ingredients to cook! Go foraging or visit a merchant at the market!\n"
         )
         back_to_main_menu(player_name, save_file, game_dictionary)
@@ -777,7 +785,7 @@ def print_real_recipe(recipe_name, save_prize_dir):
     with open(f"{save_prize_dir}/{recipe_name2}.md", "w") as f:
         f.write(content)
 
-    print(f"\nRecipe saved to {save_prize_dir}/{recipe_name2}.md. ENJOY!")
+    type_print(f"\nRecipe saved to {save_prize_dir}/{recipe_name2}.md. ENJOY!")
 
 
 def print_cauldron():
@@ -833,46 +841,58 @@ def print_banner():
         print(line)
 
 
+def type_print(text, delay=0.03):
+    """
+    Prints text character by character.
+    delay: seconds between characters
+    """
+    for char in text:
+        sys.stdout.write(char)
+        sys.stdout.flush() # Forces the character to appear immediately
+        time.sleep(delay)
+    print()
+
+
 def main():
 
-    print("Welcome to the AMaNITA game!\n")
+    type_print("Welcome to the AMaNITA game!\n")
     print_banner()
     time.sleep(1)
 
-    print("\n\nWhat's your name?\n")
+    type_print("\n\nWhat's your name?\n")
     player_name = input("> ")
     player_name_lwr = player_name.lower()
     time.sleep(1)
 
-    print("Hi " + player_name + "!\n")
+    type_print("Hi " + player_name + "!\n")
     time.sleep(1)
 
     current_directory = os.getcwd()
     save_file = current_directory + "/." + player_name_lwr + ".json"
 
     if os.path.exists(save_file):
-        print(
+        type_print(
             "We already have your history available, would you like to continue with the existing save file? [yes/no]\n"
         )
         use_save_file = input("> ")
         time.sleep(1)
         if use_save_file == "yes" or use_save_file == "y":
-            print("Alrighty! Loading up your history ^.^")
+            type_print("Alrighty! Loading up your history ^.^")
             time.sleep(1)
             option_load_file = True
         elif use_save_file == "no" or use_save_file == "n":
-            print("Overwriting existing file :O")
+            type_print("Overwriting existing file :O")
             time.sleep(1)
             os.remove(save_file)
             option_load_file = False
         else:
-            print("Unknown option, shutting down >.<")
+            type_print("Unknown option, shutting down >.<")
             time.sleep(1)
             sys.exit()
     else:
-        print("Welcome new player! You look like a fungi to be around!")
+        type_print("Welcome new player! You look like a fungi to be around!")
         time.sleep(1)
-        print("We will be creating a new save file for you :D")
+        type_print("We will be creating a new save file for you :D")
         time.sleep(1)
         option_load_file = False
 
@@ -887,13 +907,13 @@ def main():
     current_directory = os.getcwd()
     quest_file = current_directory + "/." + player_name_lwr + ".quest.txt"
     if os.path.exists(quest_file):
-        print("We detected you went on a quest!")
-        print("Awarding you your XP and Gold!\n")
+        type_print("We detected you went on a quest!")
+        type_print("Awarding you your XP and Gold!\n")
 
         import_quest(quest_file, save_file, game_dictionary)
         time.sleep(1)
 
-    print("What are you feeling up to?\n")
+    type_print("What are you feeling up to?\n")
     menu_options()
     time.sleep(1)
 
