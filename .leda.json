@@ -1,0 +1,14 @@
+{
+    "player_information": {
+        "Name": "Leda",
+        "Level": 1,
+        "XP": 40,
+        "Gold": 0
+    },
+    "inventory": {
+        "Beech Mushroom": 1,
+        "Thyme": 2,
+        "Mint": 1
+    },
+    "recipe_book": []
+}

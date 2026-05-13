@@ -1,0 +1,7 @@
+# Audio Playback and Game Loop
+pygame
+sounddevice
+
+# Math and Signal Processing
+numpy
+

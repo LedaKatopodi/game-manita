@@ -1,0 +1,83 @@
+{
+    "rarity_time_xp": [
+        {"type": "common", "time": 2, "xp": 10},
+        {"type": "rare", "time": 5, "xp": 25},
+        {"type": "epic", "time": 10, "xp": 50},
+        {"type": "legendary", "time": 20, "xp": 100}
+    ],
+
+    "foraging_categories": [
+        {"type": "mushrooms", "chance": [1,40]},
+        {"type": "herbs", "chance": [41,80]},
+        {"type": "berries", "chance": [81,95]},
+        {"type": "flowers", "chance": [95,100]}
+    ],
+
+    "foraging_table": {
+        "mushrooms": [
+            {"name": "Button Mushroom", "rarity": "common", "chance": [1, 10], "description": "", "price": 10},
+            {"name": "Portobello Mushroom", "rarity": "common", "chance": [11, 20], "description": "", "price": 12},
+            {"name": "Chestnut Mushroom", "rarity": "common", "chance": [21, 30], "description": "", "price": 12},
+            {"name": "Shiitake Mushroom", "rarity": "common", "chance": [31, 40], "description": "", "price": 15},
+            {"name": "Enoki Mushroom", "rarity": "common", "chance": [41, 50], "description": "", "price": 10},
+            {"name": "Maitake Mushroom", "rarity": "common", "chance": [51, 60], "description": "", "price": 15},
+            {"name": "Beech Mushroom", "rarity": "common", "chance": [61, 70], "description": "", "price": 10},
+            {"name": "Oyster Mushroom", "rarity": "rare", "chance": [71, 75], "description": "", "price": 25},
+            {"name": "Chanterelle", "rarity": "rare", "chance": [76, 80], "description": "", "price": 15},
+            {"name": "Porcini", "rarity": "rare", "chance": [81, 85], "description": "", "price": 15},
+            {"name": "Morel", "rarity": "rare", "chance": [86, 90], "description": "", "price": 20},
+            {"name": "King Oyster Mushroom", "rarity": "epic", "chance": [91, 93], "description": "", "price": 35},
+            {"name": "Lion's Mane", "rarity": "epic", "chance": [94, 96], "description": "", "price": 40},
+            {"name": "Black Trumpet", "rarity": "epic", "chance": [97, 99], "description": "", "price": 50},
+            {"name": "Amanita muscaria", "rarity": "legendary", "chance": [100], "description": "", "price": 200}
+        ],
+        "herbs": [
+            {"name": "Oregano", "rarity": "common", "chance": [1, 20], "price": 1},
+            {"name": "Thyme", "rarity": "common", "chance": [21, 40], "price": 2},
+            {"name": "Mint", "rarity": "common", "chance": [41, 60], "price": 2},
+            {"name": "Dill", "rarity": "rare", "chance": [61, 70], "price": 3},
+            {"name": "Chives", "rarity": "rare", "chance": [71, 80], "price": 4},
+            {"name": "Basil", "rarity": "rare", "chance": [81, 90], "price": 4},
+            {"name": "Garlic", "rarity": "epic", "chance": [91, 95], "price": 5},
+            {"name": "Ginger", "rarity": "epic", "chance": [96, 100], "price": 5}
+        ],
+        "berries": [
+            {"name": "Lingonberries", "rarity": "common", "chance": [1, 25], "price": 1},
+            {"name": "Cranberries", "rarity": "common", "chance": [26,40], "price": 2},
+            {"name": "Strawberries", "rarity": "rare", "chance": [41,55], "price": 3},
+            {"name": "Raspberries", "rarity": "rare", "chance": [56,70], "price": 3},
+            {"name": "Blueberries", "rarity": "rare", "chance": [71, 90], "price": 4},
+            {"name": "Mulberries", "rarity": "epic", "chance": [90,100], "price": 5}
+        ],
+        "flowers": [
+            {"name": "Bluebells", "rarity": "common", "chance": [1, 20], "price": 2}
+        ]
+
+    },
+
+    "entrance_rooms": [
+        {"name": "Entrance Room 1", "narration": "You head towards the forest. It's a decent hike from where you are, but soon enough you find yourself between large tree trunks and below a thick canopy of leaves. The soft wind whistles around you as it brushes past the branches, carrying with it small birds and insects. You go deeper into the forest and find yourself at the end of a forked path. On the left, the path is twisting upwards, and on the right, the path is pushing further in the lush foliage. What would you like to do?", "chance" : [1,10]},
+        {"name": "Entrance Room 2", "narration": "You head towards the forest. You are pretty quickly engulfed by ancient trees covered in moss, lichen, and fungi, everything around you giving off a strong, earthy smell. You feel at peace, grounded. You go deeper into the forest and find yourself in a small clearance, surrounded by tall, alpine trees, all trekking upwards as if forming a path across the spine of the hill. What would you like to do?", "chance": [11,20]}
+    ],
+
+    "in_between_rooms": [
+        {"name": "In Between Room 1", "narration": "narration 1. What would you like to do?", "chance" : [1,10]},
+        {"name": "In Between Room 2", "narration": "narration 2. What would you like to do?", "chance": [11,20]}
+    ],
+
+    "middle_rooms": [
+        {"name": "Middle Room 1", "narration": "narration 1. What would you like to do?", "chance" : [1,10]},
+        {"name": "Middle Room 2", "narration": "narration 2. What would you like to do?", "chance": [11,20]}
+    ],
+
+    "final_rooms": [
+        {"name": "Final Room 1", "narration": "narration 1. What would you like to do?", "chance" : [1,10]},
+        {"name": "Final Room 2", "narration": "narration 2. What would you like to do?", "chance": [11,20]}
+    ],
+
+    "small_actions_narration": [
+        {"type": "rest", "narration": "rest"},
+        {"type": "climb", "narration": "climb"},
+        {"type": "next_room", "narration": "next_room"}
+    ]
+}

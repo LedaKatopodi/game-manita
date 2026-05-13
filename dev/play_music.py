@@ -121,7 +121,7 @@ def play_panpipe(note_name):
         print(f"♪ [{note_name.upper()}] (Audio disabled: {e}) ♪")
 
 # Example Usage
-# play_panpipe("G4")
-# play_panpipe("Fs5")
-# play_panpipe("A3")
-# play_panpipe("B5")
+play_panpipe("G4")
+play_panpipe("Fs5")
+play_panpipe("A5")
+play_panpipe("B5")
