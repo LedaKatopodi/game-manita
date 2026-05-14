@@ -1,14 +1,20 @@
 {
     "player_information": {
         "Name": "Leda",
-        "Level": 1,
-        "XP": 40,
+        "Level": 2,
+        "XP": 65,
         "Gold": 0
     },
     "inventory": {
         "Beech Mushroom": 1,
-        "Thyme": 2,
-        "Mint": 1
+        "Thyme": 3,
+        "Mint": 1,
+        "Strawberries": 3,
+        "Cranberries": 3,
+        "Enoki Mushroom": 1,
+        "Maitake Mushroom": 1,
+        "Portobello Mushroom": 1,
+        "Garlic": 1
     },
     "recipe_book": []
 }

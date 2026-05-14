@@ -16,6 +16,8 @@ import requests
 def roll_for_foraging_category(data_table):
     """Roll for foraging category"""
 
+    from src.gameplay_manager import type_print
+
     if len(data_table) == 0:
         type_print(
             f"\nNo resources left in this area. Perhaps come back later or explore elsewhere?\n"
@@ -45,22 +47,24 @@ def roll_for_item_within_category(data_table, selected_category, game_dictionary
         if foraged_item["chance"][0] <= item_roll <= foraged_item["chance"][1]:
             foraged_item_name = foraged_item["name"]
             foraged_item_rarity = foraged_item["rarity"]
+
+            rarity_table = data_table.get("rarity_time_xp", [])
+            for rarity in rarity_table:
+                if rarity["type"] == foraged_item_rarity:
+                    foraged_item_time = rarity["time"]
+                    foraged_item_xp = rarity["xp"]
+                    break
+
+            ## show timer based on rarity
+            for i in range(foraged_item_time, 0, -1):
+                # print(f"Waiting... {i}s", end="\r")  # \r overwrites the current line
+                print(f"\rWaiting {i}s ", end="", flush=True)
+                time.sleep(1)
+
+            ## announce foraging result
+            handle_foraging_result(selected_category, foraged_item_name, foraged_item_xp, game_dictionary)
+
             break
-
-    rarity_table = data_table.get("rarity_time_xp", [])
-    for rarity in rarity_table:
-        if rarity["type"] == foraged_item_rarity:
-            foraged_item_time = rarity["time"]
-            foraged_item_xp = rarity["xp"]
-
-    ## show timer based on rarity
-    for i in range(foraged_item_time, 0, -1):
-        # print(f"Waiting... {i}s", end="\r")  # \r overwrites the current line
-        print(f"\rWaiting {i}s ", end="", flush=True)
-        time.sleep(1)
-
-    ## announce foraging result
-    handle_foraging_result(selected_category, foraged_item_name, foraged_item_xp, game_dictionary)
         
 
 def handle_foraging_result(selected_category, foraged_item_name, foraged_item_xp, game_dictionary):
@@ -103,14 +107,14 @@ def forage_specific_resource(room_forage_category_chance, target_resource):
 def go_foraging(player_name, save_file, game_dictionary, room_forage_category_chance, location = "basic"):
     """Action: go foraging"""
 
-    from src.gameplay_manager import type_print, load_gamemanita_data
+    from src.gameplay_manager import type_print, load_gamemanita_data, save_game
     from src.adventuring_forest import load_forest_data
 
     gamemanita_data = load_gamemanita_data()
 
     if location == "basic":
         # --- Step 1: Roll for Category --- #
-        selected_category = roll_for_foraging_category(gamemanita_data)
+        selected_category = roll_for_foraging_category(gamemanita_data["foraging_categories"])
 
         # --- Step 2: Roll for Item within that Category --- #
         foraged_item = roll_for_item_within_category(gamemanita_data, selected_category, game_dictionary)
@@ -120,7 +124,9 @@ def go_foraging(player_name, save_file, game_dictionary, room_forage_category_ch
         choice = input("> ").lower()
         if choice == "yes" or choice == "y":
             go_foraging(player_name, save_file, game_dictionary)
+            save_game(game_dictionary, save_file)
         else:
+            save_game(game_dictionary, save_file)
             print("\n")
             type_print("What's next?\n")
             back_to_main_menu(player_name, save_file, game_dictionary)
@@ -132,6 +138,8 @@ def go_foraging(player_name, save_file, game_dictionary, room_forage_category_ch
         selected_category = roll_for_foraging_category(room_forage_category_chance)
 
         # --- Step 2: Roll for Item within that Category --- #
-        roll_for_item_within_category(forest_data, selected_category, game_dictionary)
+        if selected_category is not None:
+            roll_for_item_within_category(forest_data, selected_category, game_dictionary)
+            save_game(game_dictionary, save_file)
 
 

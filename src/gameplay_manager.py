@@ -146,6 +146,13 @@ def exit_game(game_dictionary, save_file):
     sys.exit()
 
 
+def save_game(game_dictionary, save_file):
+    """Saving game data to file"""
+
+    with open(save_file, "w") as f:
+        json.dump(game_dictionary, f, indent=4)
+
+
 def show_player_info(player_name, save_file, game_dictionary):
     """Showing player information"""
 
@@ -268,7 +275,7 @@ def print_banner():
         print(line)
 
 
-def type_print(text, delay=0.03):
+def type_print(text, delay=0.01):
     """
     Prints text character by character.
     delay: seconds between characters

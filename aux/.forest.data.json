@@ -50,7 +50,7 @@
             {"name": "Mulberries", "rarity": "epic", "chance": [90,100], "price": 5}
         ],
         "flowers": [
-            {"name": "Bluebells", "rarity": "common", "chance": [1, 20], "price": 2}
+            {"name": "Bluebells", "rarity": "common", "chance": [1, 100], "price": 2}
         ]
 
     },

@@ -45,7 +45,7 @@ def assess_input(user_input, forest_data):
         "try_flowers": flowers_kw,
         "forage": ["forage", "foraging", "ingredient", "collect"],
         "rest": ["sit", "wait", "rest", "sleep", "camp"],
-        "climb_tree": ["climb", "climb tree", "vantage point"],
+        "climb_tree": ["climb", "climb tree", "climb a tree", "vantage point"],
         "exit_forest": ["exit", "go back", "go away", "exit forest", "leave"],
         "move_forward": ["left", "go left", "up", "uphill", "mountain", "climb", 
             "right", "go right", "path to the right", "path to the left", "move onwards", 
@@ -75,6 +75,8 @@ def forage_room_target_resource(forest_data, room_forage_category_chance, target
         type_print(f"\n{tgr} don't seem to be available around here. Perhaps deeper into the forest?\n")
         room_forage_category_chance = [item for item in room_forage_category_chance if item["type"] != target_resource]
 
+    return room_forage_category_chance
+
 
 def prompt_next_choice(forest_data):
     """Prompt user to decide what to do next"""
@@ -92,44 +94,55 @@ def assess_room_choices(k, map_choice, forest_data, player_name, save_file, game
     """Assess small room choices the user might make"""
      
     from src.foraging import go_foraging
-    from src.gameplay_manager import type_print, select_menu_option, menu_options
+    from src.gameplay_manager import type_print, select_menu_option, menu_options, save_game
 
     room_forage_category_chance = forest_data["foraging_categories"]
 
     while map_choice != "move_forward":
         if map_choice == "forage":
             go_foraging(player_name, save_file, game_dictionary, room_forage_category_chance, "forest")
+            save_game(game_dictionary, save_file)
             map_choice = prompt_next_choice(forest_data)
         elif map_choice == "try_mushroom":
-            forage_room_target_resource(forest_data, room_forage_category_chance, "mushrooms", game_dictionary)
+            room_forage_category_chance = forage_room_target_resource(
+                forest_data, room_forage_category_chance, "mushrooms", game_dictionary)
+            save_game(game_dictionary, save_file)
             map_choice = prompt_next_choice(forest_data)
         elif map_choice == "try_herbs":
-            forage_room_target_resource(forest_data, room_forage_category_chance, "herbs", game_dictionary)
+            room_forage_category_chance = forage_room_target_resource(
+            forest_data, room_forage_category_chance, "herbs", game_dictionary)
+            save_game(game_dictionary, save_file)
             map_choice = prompt_next_choice(forest_data)
         elif map_choice == "try_berries":
-            forage_room_target_resource(forest_data, room_forage_category_chance, "berries", game_dictionary)
+            room_forage_category_chance = forage_room_target_resource(
+                forest_data, room_forage_category_chance, "berries", game_dictionary)
+            save_game(game_dictionary, save_file)
             map_choice = prompt_next_choice(forest_data)
         elif map_choice == "try_flowers":
-            forage_room_target_resource(forest_data, room_forage_category_chance, "flowers", game_dictionary)
+            room_forage_category_chance = forage_room_target_resource(
+                forest_data, room_forage_category_chance, "flowers", game_dictionary)
+            save_game(game_dictionary, save_file)
             map_choice = prompt_next_choice(forest_data)
         elif map_choice == "rest":
-            rest_narration = [item["narration"] for item in forest_data["small_actions_narration"] if item["type"] == "rest"]
-            type_print(rest_narration)
-        elif map_choice == "climb":
-            climb_narration = [item["narration"] for item in forest_data["small_actions_narration"] if item["type"] == "climb"]
-            type_print(climb_narration)
+            room_narration = [item["narration"] for item in forest_data["small_actions_narration"] if item["type"] == "rest"]
+            type_print(room_narration)
+            map_choice = prompt_next_choice(forest_data)
+        elif map_choice == "climb_tree":
+            room_narration = [item["narration"] for item in forest_data["small_actions_narration"] if item["type"] == "climb"]
+            type_print(room_narration)
             k += 2
+            map_choice = prompt_next_choice(forest_data)
         elif map_choice == "exit_forest":
-            exit_forest_narration = [item["narration"] for item in forest_data["small_actions_narration"] if item["type"] == "exit_forest"]
-            type_print(exit_forest_narration)
+            room_narration = [item["narration"] for item in forest_data["small_actions_narration"] if item["type"] == "exit_forest"]
+            type_print(room_narration)
             menu_options()
             time.sleep(1)
             do_next = int(input("> "))
             select_menu_option(do_next, player_name, save_file, game_dictionary)
             break
     else:
-        next_room_narration = [item["narration"] for item in forest_data["small_actions_narration"] if item["type"] == "next_room"]
-        type_print(next_room_narration)
+        room_narration = [item["narration"] for item in forest_data["small_actions_narration"] if item["type"] == "next_room"]
+        type_print(room_narration)
         k += 1
 
     return k
@@ -191,6 +204,7 @@ def go_forest_adventuring(player_name, save_file, game_dictionary):
             break
 
     type_print(room_naration)
+    print("\n")
     time.sleep(1)
     choice = input("> ").lower()
 
@@ -211,6 +225,7 @@ def go_forest_adventuring(player_name, save_file, game_dictionary):
                 break
 
         type_print(room_naration)
+        print("\n")
         time.sleep(1)
         choice = input("> ").lower()
 
@@ -231,6 +246,7 @@ def go_forest_adventuring(player_name, save_file, game_dictionary):
                 break
 
         type_print(room_naration)
+        print("\n")
         time.sleep(1)
         choice = input("> ").lower()
 
